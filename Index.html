@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohab Ahmed — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --accent: #00e5a0;
+    --accent2: #7b61ff;
+    --text: #e8e8f0;
+    --muted: #5a5a72;
+    --border: #1e1e2e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.18s ease, width 0.2s, height 0.2s, opacity 0.2s;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  nav.scrolled {
+    border-color: var(--border);
+    background: rgba(10,10,15,0.8);
+  }
+  .nav-logo {
+    font-size: 1.1rem; font-weight: 800; letter-spacing: 0.05em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    padding: 8rem 4rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(123,97,255,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 20% 80%, rgba(0,229,160,0.06) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    opacity: 0.3;
+  }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 900px; width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--accent);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  h1 .accent { color: var(--accent); }
+  h1 .dim { color: var(--muted); }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.05em;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0f;
+    border: 1.5px solid var(--accent);
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0,229,160,0.25);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+  
+  /* CV Button Styling */
+  .btn-cv {
+    background: transparent;
+    color: var(--text);
+    border: 1.5px solid var(--accent2);
+  }
+  .btn-cv:hover {
+    background: var(--accent2);
+    color: #0a0a0f;
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(123,97,255,0.3);
+  }
+
+  .hero-stats {
+    position: absolute; right: 0; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 2rem;
+    opacity: 0;
+    animation: fadeLeft 0.8s 1s forwards;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-size: 2rem; font-weight: 800; color: var(--text);
+    display: block;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+
+  /* SECTION BASE */
+  section { padding: 6rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .section-header {
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800; letter-spacing: -0.02em;
+  }
+  .section-line {
+    flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* EXPERIENCE */
+  .exp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .exp-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+    transform: scaleY(0); transform-origin: top;
+    transition: transform 0.4s;
+  }
+  .exp-card:hover { border-color: rgba(0,229,160,0.2); transform: translateX(4px); }
+  .exp-card:hover::before { transform: scaleY(1); }
+
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+  .exp-role { font-size: 1.15rem; font-weight: 700; }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--accent);
+    background: rgba(0,229,160,0.08);
+    padding: 0.25rem 0.75rem; border-radius: 20px;
+    white-space: nowrap;
+  }
+  .exp-company { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.2rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .exp-bullets li {
+    font-size: 0.9rem; color: rgba(232,232,240,0.7);
+    padding-left: 1.2rem; position: relative; line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--accent); font-size: 0.75rem;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .proj-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .proj-card:hover {
+    border-color: rgba(123,97,255,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+  .proj-glow {
+    position: absolute; top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(123,97,255,0.15), transparent);
+    transition: opacity 0.3s;
+    opacity: 0;
+  }
+  .proj-card:hover .proj-glow { opacity: 1; }
+  .proj-icon {
+    width: 44px; height: 44px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(0,229,160,0.15), rgba(123,97,255,0.15));
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  .proj-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .proj-tools {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--accent2);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+  .proj-desc { font-size: 0.85rem; color: rgba(232,232,240,0.6); line-height: 1.65; }
+  .proj-highlight {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+  }
+  .proj-github-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .proj-github-btn:hover {
+    opacity: 1;
+    color: var(--accent);
+  }
+  .proj-github-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* SKILLS */
+  .skills-container { display: flex; flex-direction: column; gap: 2.5rem; }
+  .skills-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+  .skills-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .skill-tag {
+    padding: 0.5rem 1.1rem;
+    border-radius: 4px;
+    font-size: 0.82rem; font-weight: 500;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+    animation: fadeIn 0.4s both;
+  }
+  .skill-tag:hover {
+    background: rgba(0,229,160,0.08);
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .skill-tag.highlight {
+    background: rgba(0,229,160,0.07);
+    border-color: rgba(0,229,160,0.25);
+    color: var(--accent);
+  }
+
+  /* CERTIFICATIONS */
+  .certs-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .cert-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .cert-card:hover {
+    border-color: rgba(123,97,255,0.3);
+    transform: translateY(-3px);
+  }
+  .cert-issuer {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--accent2);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+  .cert-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .cert-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--muted);
+  }
+  .cert-status {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+  .cert-status.inprogress {
+    background: #f5a623;
+    box-shadow: 0 0 8px #f5a623;
+    animation: pulse 2s infinite;
+  }
+
+  /* CONTACT */
+  #contact-section {
+    padding: 6rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .contact-inner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-inner::before {
+    content: '';
+    position: absolute; bottom: -80px; right: -80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,160,0.05), transparent);
+  }
+  .contact-left h2 {
+    font-size: 2rem; font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+  .contact-left p { color: var(--muted); line-height: 1.7; font-size: 0.95rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; justify-content: center; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+    background: var(--surface2);
+  }
+  .contact-link:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+    color: var(--accent);
+  }
+  .contact-link-icon {
+    font-size: 1.1rem;
+    width: 36px; height: 36px;
+    background: rgba(0,229,160,0.08);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-link-text { font-size: 0.9rem; font-weight: 500; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+
+    #hero {
+      padding: 7rem 1.5rem 4rem;
+      overflow: hidden;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .hero-content { max-width: 100%; width: 100%; }
+    h1 { font-size: clamp(2.4rem, 13vw, 3.5rem); }
+    .hero-desc { font-size: 0.95rem; max-width: 100%; }
+
+    .hero-stats {
+      position: static;
+      transform: none;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1.2rem 2rem;
+      margin-top: 2.5rem;
+      opacity: 1;
+      animation: none;
+    }
+    .stat-item { text-align: left; }
+    .stat-num { font-size: 1.5rem; }
+
+    section { padding: 4rem 1.5rem; }
+    #contact-section { padding: 4rem 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr; }
+
+    .contact-inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 1.5rem;
+    }
+    .contact-left h2 { font-size: 1.5rem; }
+    .contact-link { padding: 0.8rem 1rem; }
+    .contact-link-text { font-size: 0.78rem; word-break: break-all; }
+
+    footer { padding: 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">M<span>.</span>Ahmed</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Junior Data Analyst · Obour, Egypt</div>
+    <h1>
+      Mohab<br>
+      <span class="accent">Ahmed</span><br>
+      <span class="dim">Higazy</span>
+    </h1>
+    <p class="hero-desc">
+      Transforming raw data into meaningful insights. Experienced with end-to-end 
+      data pipelines — from messy Data to interactive dashboards that drive decisions.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+      
+      <a href="Mohab Ahmed CV.pdf" download="Mohab Ahmed CV.pdf" class="btn btn-cv">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download CV
+      </a>
+      
+      <a href="mailto:mohab.ahmed.ntss@gmail.com" class="btn btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">$<span>629</span>M</span>
+      <span class="stat-label">Sales Analyzed</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num"><span>12</span></span>
+      <span class="stat-label">Projects Built</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num"><span>4</span></span>
+      <span class="stat-label">Tools Mastered</span>
+    </div>
+  </div>
+</div>
+
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="exp-card reveal">
+    <div class="exp-header">
+      <div class="exp-role">Data Analyst Intern</div>
+      <div class="exp-date">Dec 2025 – Jan 2026</div>
+    </div>
+    <div class="exp-company">Semicolon Codes · Cairo, Remote</div>
+    <ul class="exp-bullets">
+      <li>Analyzed 1,000 transactional records across a multi-sheet coffee sales dataset — orders, customers, products — to uncover revenue trends by coffee type, roast, and customer segment.</li>
+      <li>Ensured data integrity by standardizing customer fields, handling missing email entries, and validating product-order relationships across linked tables before analysis.</li>
+      <li>Performed exploratory data analysis on sales patterns spanning 2019–2022, identifying quarterly performance trends and top-performing SKUs (Liberica and Excelsa leading by revenue).</li>
+      <li>Built pivot-table summaries and a KPI dashboard consolidating Total Sales ($45,134), 1,000 customers, and 48 products into a structured executive view.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="proj-card reveal">
+      <div class="proj-glow"></div>
+      <div class="proj-icon">📊</div>
+      <div class="proj-name">MB1 Company Sales Analysis</div>
+      <div class="proj-tools">Excel · Power Query . Pivot Tables · Power Pivot · DAX</div>
+      <div class="proj-desc">Built a star schema data model across 5 interrelated tables. Engineered DAX measures for Revenue, Net Sales, and Profit scoped to delivered orders only.</div>
+      <div class="proj-highlight">$629.6M net sales · $86.6M profit · 64% from Electronics</div>
+      <a href="https://github.com/Mohab209/MB1_Company-Dashboard-Analysis" target="_blank" class="proj-github-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-glow"></div>
+      <div class="proj-icon">🗄️</div>
+      <div class="proj-name">Store Database – SQL Analysis</div>
+      <div class="proj-tools">Microsoft SQL Server</div>
+      <div class="proj-desc">Designed and implemented a normalized relational database with 4 tables. Wrote complex queries using JOINs, GROUP BY, and aggregations to analyze customer data and revenue.</div>
+      <div class="proj-highlight">4 tables · Full normalization · Revenue analytics</div>
+      <a href="https://github.com/Mohab209/SQL-Analysis-Project" target="_blank" class="proj-github-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-glow"></div>
+      <div class="proj-icon">📈</div>
+      <div class="proj-name">AdventureWorks Analytics</div>
+      <div class="proj-tools">Power BI · Power Query · DAX</div>
+      <div class="proj-desc">Modeled multi-table sales data in Power BI. Identified peak sales months (Jan, May, Jun, Dec), flagged 10 low-profit products, and delivered geospatial insights by region.</div>
+      <div class="proj-highlight">Time series · Geospatial maps · Profitability charts</div>
+      <a href="https://github.com/Mohab209/Sales-Products-Analytics-project" target="_blank" class="proj-github-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-glow"></div>
+      <div class="proj-icon">🐍</div>
+      <div class="proj-name">ShopNile — End-to-End Pipeline</div>
+      <div class="proj-tools">Python · Pandas · Streamlit · Plotly</div>
+      <div class="proj-desc">Full data pipeline from raw messy data to a live interactive dashboard. Covered 4 datasets — 500 customers, 120 products, 3,000 orders, 3,050 payments. Deployed publicly on Streamlit Cloud.</div>
+      <div class="proj-highlight">🚀 Live on Streamlit Cloud · End-to-end delivery</div>
+      <a href="https://github.com/Mohab209/ShopNile-Analysis-Using-Python" target="_blank" class="proj-github-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-container">
+    <div class="reveal">
+      <div class="skills-group-title">Tools & Platforms</div>
+      <div class="skills-tags">
+        <span class="skill-tag highlight">Excel</span>
+        <span class="skill-tag highlight">Power BI</span>
+        <span class="skill-tag highlight">SQL</span>
+        <span class="skill-tag highlight">Microsoft SQL Server</span>
+	<span class="skill-tag highlight">MySQL</span>
+	<span class="skill-tag highlight">PostgreSQL</span>
+        <span class="skill-tag highlight">Python</span>
+        <span class="skill-tag">Tableau</span>
+	<span class="skill-tag">IBM Cognos Analytics</span>
+        <span class="skill-tag">Looker Studio</span>
+	<span class="skill-tag">Machine Learning</span>
+      </div>
+   </div>
+    <div class="reveal">
+      <div class="skills-group-title">Excel & Power BI Skills</div>
+      <div class="skills-tags">
+	<span class="skill-tag highlight">Excel Functions</span>
+        <span class="skill-tag highlight">Microsoft Power Query</span>
+	<span class="skill-tag">M Formula Language</span>
+        <span class="skill-tag highlight">Power Pivot</span>
+        <span class="skill-tag">DAX</span>
+        <span class="skill-tag highlight">Pivot Tables</span>
+      </div>
+      </div>
+       <div class="reveal">
+	<div class="skills-group-title">SQL Skills</div>
+	<div class="skills-tags">
+        <span class="skill-tag highlight">Relational Databases</span>
+        <span class="skill-tag highlight">Database Design</span>
+        <span class="skill-tag highlight">Data Modeling</span>
+        <span class="skill-tag highlight">Data Schemas</span>
+	<span class="skill-tag highlight">Joins</span>
+	<span class="skill-tag highlight">Set Operations</span>
+	<span class="skill-tag">Window Functions</span>
+	<span class="skill-tag">Subqueries</span>
+	<span class="skill-tag">CTEs</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skills-group-title">Python Libraries</div>
+      <div class="skills-tags">
+        <span class="skill-tag highlight">Pandas</span>
+        <span class="skill-tag highlight">NumPy</span>
+        <span class="skill-tag highlight">Matplotlib</span>
+        <span class="skill-tag highlight">Seaborn</span>
+        <span class="skill-tag">Plotly</span>
+	<span class="skill-tag">Streamlit</span>
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">Regex (re)</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skills-group-title">Data Skills</div>
+      <div class="skills-tags">
+        <span class="skill-tag">Data Cleaning</span>
+        <span class="skill-tag">Data Transformation</span>
+        <span class="skill-tag">Data Modeling</span>
+        <span class="skill-tag">Data Visualization</span>
+        <span class="skill-tag">Exploratory Analysis</span>
+        <span class="skill-tag">Report Design</span>
+        <span class="skill-tag">KPI Dashboards</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-status"></div>
+      <div class="cert-issuer">DataCamp</div>
+      <div class="cert-name">Excel Fundamentals</div>
+      <div class="cert-date">Dec 2025</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-status"></div>
+      <div class="cert-issuer">DataCamp</div>
+      <div class="cert-name">Data Analysis with Excel Power Tools</div>
+      <div class="cert-date">Jan 2026</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-status"></div>
+      <div class="cert-issuer">DataCamp</div>
+      <div class="cert-name">Data Analyst in Power BI</div>
+      <div class="cert-date">Apr 2026</div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-status inprogress"></div>
+      <div class="cert-issuer">DataCamp</div>
+      <div class="cert-name">Data Analyst in SQL</div>
+      <div class="cert-date">In Progress</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-status inprogress"></div>
+      <div class="cert-issuer">Coursera · IBM</div>
+      <div class="cert-name">IBM Data Analyst Professional Certificate</div>
+      <div class="cert-date">In Progress</div>
+    </div>
+  </div>
+</section>
+
+<div id="contact-section">
+  <div id="contact" class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-inner reveal">
+    <div class="contact-left">
+      <h2>Let's work<br>together.</h2>
+      <p>I'm open to internships, junior analyst roles, and freelance data projects. If you have a dataset that needs turning into insights — let's talk.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:mohab.ahmed.ntss@gmail.com" class="contact-link">
+        <div class="contact-link-icon">✉️</div>
+        <div class="contact-link-text">mohab.ahmed.ntss@gmail.com</div>
+      </a>
+      <a href="tel:+201033079606" class="contact-link">
+        <div class="contact-link-icon">📞</div>
+        <div class="contact-link-text">+20 103 307 9606</div>
+      </a>
+      <a href="https://www.linkedin.com/in/mohabhigazy" target="_blank" class="contact-link">
+        <div class="contact-link-icon">💼</div>
+        <div class="contact-link-text">linkedin.com/in/mohabhigazy</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Mohab Ahmed Higazy</p>
+  <p>Junior Data Analyst · Obour, Egypt</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width = '52px'; ring.style.height = '52px'; ring.style.opacity = '0.8'; });
+    el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.5'; });
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Stagger skill tags
+  document.querySelectorAll('.skill-tag').forEach((tag, i) => {
+    tag.style.animationDelay = `${i * 0.04}s`;
+  });
+</script>
+</body>
+</html>

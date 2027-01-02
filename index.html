@@ -203,7 +203,7 @@
   }
 
   .hero-stats {
-    position: absolute; right: 0; top: 50%;
+    position: absolute; right: 4rem; top: 50%;
     transform: translateY(-50%);
     display: flex; flex-direction: column; gap: 2rem;
     opacity: 0;
@@ -552,6 +552,7 @@
 
     section { padding: 4rem 1.5rem; }
     #contact-section { padding: 4rem 1.5rem; }
+    .exp-header { flex-direction: column; gap: 0.5rem; }
     .projects-grid { grid-template-columns: 1fr; }
     .certs-grid { grid-template-columns: 1fr; }
 
@@ -588,15 +589,15 @@
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">Junior Data Analyst · Obour, Egypt</div>
+    <div class="hero-eyebrow">Junior Data Analyst · Data Analysis Instructor · PL-300</div>
     <h1>
       Mohab<br>
       <span class="accent">Ahmed</span><br>
       <span class="dim">Higazy</span>
     </h1>
     <p class="hero-desc">
-      Transforming raw data into meaningful insights. Experienced with end-to-end 
-      data pipelines — from messy Data to interactive dashboards that drive decisions.
+      Turning raw data into clear, actionable insights with Power BI, SQL, Python and Excel,
+      and building data-driven apps with FastAPI and RAG. Based in El Obour, Egypt.
     </p>
     <div class="hero-ctas">
       <a href="#projects" class="btn btn-primary">View Projects ↓</a>
@@ -606,7 +607,7 @@
         Download CV
       </a>
       
-      <a href="mailto:mohab.ahmed.ntss@gmail.com" class="btn btn-ghost">Get In Touch</a>
+      <a href="mailto:moh4b.ahmed@gmail.com" class="btn btn-ghost">Get In Touch</a>
     </div>
   </div>
   <div class="hero-stats">
@@ -615,12 +616,12 @@
       <span class="stat-label">Sales Analyzed</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num"><span>12</span></span>
-      <span class="stat-label">Projects Built</span>
+      <span class="stat-num"><span>17</span></span>
+      <span class="stat-label">Public Projects</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num"><span>4</span></span>
-      <span class="stat-label">Tools Mastered</span>
+      <span class="stat-num"><span>2</span></span>
+      <span class="stat-label">Data Internships</span>
     </div>
   </div>
 </div>
@@ -630,6 +631,28 @@
     <span class="section-num">01</span>
     <h2 class="section-title">Experience</h2>
     <div class="section-line"></div>
+  </div>
+  <div class="exp-card reveal" style="margin-bottom:1.5rem">
+    <div class="exp-header">
+      <div class="exp-role">Data Analyst Intern</div>
+      <div class="exp-date">Nov 2026 – Dec 2026</div>
+    </div>
+    <div class="exp-company">Alam Eldin Group · 10th of Ramadan</div>
+    <ul class="exp-bullets">
+      <li>Collected, cleaned, modeled and visualized industrial data in Excel (Power Query, Pivot Tables and charts).</li>
+      <li>Analyzed production data to identify losses and recommend ways to reduce time and material waste and improve profitability.</li>
+    </ul>
+  </div>
+  <div class="exp-card reveal" style="margin-bottom:1.5rem">
+    <div class="exp-header">
+      <div class="exp-role">Data Analysis Instructor</div>
+      <div class="exp-date">Aug 2026 – Sep 2026</div>
+    </div>
+    <div class="exp-company">SciEdge</div>
+    <ul class="exp-bullets">
+      <li>Delivered practical training in Excel, SQL and Power BI built around real-world business scenarios.</li>
+      <li>Designed hands-on exercises and projects on realistic datasets, from data cleaning to DAX and interactive dashboards.</li>
+    </ul>
   </div>
   <div class="exp-card reveal">
     <div class="exp-header">
@@ -653,6 +676,32 @@
     <div class="section-line"></div>
   </div>
   <div class="projects-grid">
+
+    <div class="proj-card reveal">
+      <div class="proj-glow"></div>
+      <div class="proj-icon">🤖</div>
+      <div class="proj-name">Applied Technology Schools</div>
+      <div class="proj-tools">FastAPI · PostgreSQL · pgvector · LangGraph</div>
+      <div class="proj-desc">Manages school data, extracts it from Arabic text with an LLM and answers questions from official PDFs.</div>
+      <div class="proj-highlight">LLM extraction · RAG · AI agent</div>
+      <a href="https://github.com/Mohab209/Applied-Technology-Schools-Management-System-" target="_blank" class="proj-github-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-glow"></div>
+      <div class="proj-icon">🤝</div>
+      <div class="proj-name">SkillsBridge</div>
+      <div class="proj-tools">FastAPI · React · MySQL</div>
+      <div class="proj-desc">A platform where people share skills, get matched, chat and meet to learn from each other.</div>
+      <div class="proj-highlight">Skill embeddings · Power BI event analysis</div>
+      <a href="https://github.com/Mohab209/Skillsbridge" target="_blank" class="proj-github-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+    </div>
 
     <div class="proj-card reveal">
       <div class="proj-glow"></div>
@@ -707,6 +756,7 @@
     </div>
 
   </div>
+  <p class="proj-desc" style="margin-top:2rem;text-align:center"><a href="https://github.com/Mohab209" target="_blank" class="proj-github-btn">More projects on GitHub →</a></p>
 </section>
 
 <section id="skills">
@@ -716,6 +766,15 @@
     <div class="section-line"></div>
   </div>
   <div class="skills-container">
+    <div class="reveal">
+      <div class="skills-group-title">AI & Data Engineering</div>
+      <div class="skills-tags">
+        <span class="skill-tag highlight">RAG</span>
+        <span class="skill-tag highlight">Embeddings</span>
+        <span class="skill-tag highlight">Vector Databases</span>
+        <span class="skill-tag highlight">FastAPI</span>
+      </div>
+    </div>
     <div class="reveal">
       <div class="skills-group-title">Tools & Platforms</div>
       <div class="skills-tags">
@@ -794,34 +853,57 @@
   <div class="certs-grid">
     <div class="cert-card reveal">
       <div class="cert-status"></div>
-      <div class="cert-issuer">DataCamp</div>
-      <div class="cert-name">Excel Fundamentals</div>
-      <div class="cert-date">Dec 2025</div>
+      <div class="cert-issuer">Microsoft</div>
+      <div class="cert-name">Power BI Data Analyst Associate (PL-300)</div>
+      <div class="cert-date">Aug 2026</div>
     </div>
     <div class="cert-card reveal">
       <div class="cert-status"></div>
       <div class="cert-issuer">DataCamp</div>
+      <div class="cert-name">SQL Associate</div>
+      <div class="cert-date">Jul 2026</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-status"></div>
+      <div class="cert-issuer">DataCamp</div>
+      <div class="cert-name">Associate Data Analyst</div>
+      <div class="cert-date">Jul 2026</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-status"></div>
+      <div class="cert-issuer">DataCamp · Track</div>
+      <div class="cert-name">Data Analyst in Power BI</div>
+      <div class="cert-date">Apr 2026</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-status"></div>
+      <div class="cert-issuer">DataCamp · Track</div>
+      <div class="cert-name">Associate Data Analyst in SQL</div>
+      <div class="cert-date">Jul 2026</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-status"></div>
+      <div class="cert-issuer">DataCamp · Track</div>
       <div class="cert-name">Data Analysis with Excel Power Tools</div>
       <div class="cert-date">Jan 2026</div>
     </div>
     <div class="cert-card reveal">
       <div class="cert-status"></div>
-      <div class="cert-issuer">DataCamp</div>
-      <div class="cert-name">Data Analyst in Power BI</div>
-      <div class="cert-date">Apr 2026</div>
-    </div>
-
-    <div class="cert-card reveal">
-      <div class="cert-status inprogress"></div>
-      <div class="cert-issuer">DataCamp</div>
-      <div class="cert-name">Data Analyst in SQL</div>
-      <div class="cert-date">In Progress</div>
+      <div class="cert-issuer">DataCamp · Track</div>
+      <div class="cert-name">Excel Fundamentals</div>
+      <div class="cert-date">Dec 2025</div>
     </div>
     <div class="cert-card reveal">
-      <div class="cert-status inprogress"></div>
+      <div class="cert-status"></div>
       <div class="cert-issuer">Coursera · IBM</div>
-      <div class="cert-name">IBM Data Analyst Professional Certificate</div>
-      <div class="cert-date">In Progress</div>
+      <div class="cert-name">Python for Data Science, AI & Development</div>
+      <div class="cert-date">Aug 2026</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-status"></div>
+      <div class="cert-issuer">Coursera · IBM</div>
+      <div class="cert-name">Data Visualization and Dashboards with Excel and Cognos</div>
+      <div class="cert-date">Jan 2026</div>
     </div>
   </div>
 </section>
@@ -838,9 +920,9 @@
       <p>I'm open to internships, junior analyst roles, and freelance data projects. If you have a dataset that needs turning into insights — let's talk.</p>
     </div>
     <div class="contact-links">
-      <a href="mailto:mohab.ahmed.ntss@gmail.com" class="contact-link">
+      <a href="mailto:moh4b.ahmed@gmail.com" class="contact-link">
         <div class="contact-link-icon">✉️</div>
-        <div class="contact-link-text">mohab.ahmed.ntss@gmail.com</div>
+        <div class="contact-link-text">moh4b.ahmed@gmail.com</div>
       </a>
       <a href="tel:+201033079606" class="contact-link">
         <div class="contact-link-icon">📞</div>
@@ -850,12 +932,16 @@
         <div class="contact-link-icon">💼</div>
         <div class="contact-link-text">linkedin.com/in/mohabhigazy</div>
       </a>
+      <a href="https://github.com/Mohab209" target="_blank" class="contact-link">
+        <div class="contact-link-icon">💻</div>
+        <div class="contact-link-text">github.com/Mohab209</div>
+      </a>
     </div>
   </div>
 </div>
 
 <footer>
-  <p>© 2026 Mohab Ahmed Higazy</p>
+  <p>© 2027 Mohab Ahmed Higazy</p>
   <p>Junior Data Analyst · Obour, Egypt</p>
 </footer>
 

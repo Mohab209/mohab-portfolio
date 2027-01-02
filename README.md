@@ -4,7 +4,7 @@
 
 Personal portfolio website of Mohab Ahmed.
 
-**Live:** https://mohab-portfolio-mauve.vercel.app
+**Live:** https://mohab-ahmed-portfolio.vercel.app
 
 A single static page (`index.html`, no build step) with my CV as a PDF, deployed on Vercel. Open `index.html` in a browser to preview it.
 
